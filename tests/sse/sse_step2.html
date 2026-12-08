@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>步骤1：基础SSE</title>
+</head>
+<body>
+    <h3>步骤1：接收后端固定消息</h3>
+    <div id="result"></div>
+
+   <script>
+          const es = new EventSource("http://127.0.0.1:8001/stream2");
+          div = document.getElementById("result")
+          es.addEventListener("progress", (e) => {
+            div.innerHTML += "<font color='green'>" + e.data + "</font> <br>"
+          });
+
+          es.addEventListener("complete", (e) => {
+            div.innerHTML += "<font color='#fb5832'>" + e.data + "</font> <br>"
+            es.close();
+          });
+</script>
+</body>
+</html>
